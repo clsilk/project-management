@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Themed scrollbars — pick up Fluent UI CSS variables for light/dark mode */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--colorNeutralStroke1, #d1d1d1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--colorNeutralStroke1Hover, #c7c7c7);
+}
+
+/* Firefox scrollbar theming */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--colorNeutralStroke1, #d1d1d1) transparent;
+}
+
+.page-content {
+  padding: 20px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Grid table — reusable data grid pattern */
+.grid-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.grid-table th,
+.grid-table td {
+  border: 1px solid var(--colorNeutralStroke1);
+  padding: 4px 6px;
+  text-align: center;
+  min-width: 45px;
+}
+
+.grid-table th {
+  background: var(--colorNeutralBackground3);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.grid-table .totals-row td {
+  font-weight: 700;
+  background: var(--colorBrandBackground2);
+}
+
+/* Inline editable inputs — transparent until focused */
+.grid-table input.duration-input {
+  width: 44px;
+  text-align: center;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  padding: 2px 2px;
+  font-size: 13px;
+  border-radius: 3px;
+  -moz-appearance: textfield;
+}
+
+.grid-table input.duration-input::-webkit-outer-spin-button,
+.grid-table input.duration-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.grid-table input.duration-input:focus {
+  border-color: var(--colorBrandStroke1);
+  background: var(--colorNeutralBackground1);
+  outline: none;
+}
+
+.grid-table input.duration-input:hover {
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+.grid-table input.text-input {
+  width: 100%;
+  min-width: 150px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  padding: 2px 4px;
+  font-size: 13px;
+  border-radius: 3px;
+}
+
+.grid-table input.text-input:focus {
+  border-color: var(--colorBrandStroke1);
+  background: var(--colorNeutralBackground1);
+  outline: none;
+}
+
+.grid-table input.text-input:hover {
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+/* Save indicator badge */
+.save-indicator {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.save-indicator.saved { color: var(--colorPaletteGreenForeground1, #107c10); }
+.save-indicator.saving { color: var(--colorBrandForeground1, #0078d4); }
+.save-indicator.unsaved { color: var(--colorPaletteRedForeground1, #a4262c); }
+.save-indicator.error { color: var(--colorPaletteRedForeground1, #a4262c); font-weight: 600; }
+
+/* Collapsible section */
+.collapsible-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 0;
+}
+
+.collapsible-header:hover {
+  opacity: 0.8;
+}
